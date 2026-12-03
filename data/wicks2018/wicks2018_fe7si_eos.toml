@@ -1,0 +1,36 @@
+source_id = "wicks2018"
+
+[science]
+material = "iron-silicon alloy"
+formula = "Fe0.93Si0.07"
+mixture = true
+physical_state = "solid"
+crystal = "hcp"
+notes = "The chemical formula is in weight percent."
+
+[description]
+type = "fit"
+cold_type = "Vinet"
+thermal_exist = false
+notes = "Dynamic ramp-compression P-rho path; approximately near-isentropic but temperature not directly measured. Main article, section 'Fe-Si equation of state to terapascal pressures', p. 3; Fig. 3 and Fig. 5. Primary author-reported Vinet fit retained: V_0 fixed to the ambient atomic volume while K_0 and K_0_prime are fitted freely. This is not a calibrated thermal EOS or a strictly measured 300 K isotherm. Fe-7Si is observed in the hcp structure over the measured ramp-compression range."
+
+[equations]
+vinet = "P = 3*K_0*(1-x)/x^2 * exp((3/2)*(K_0_prime-1)*(1-x)), where x=(V/V_0)^(1/3)"
+
+[validity]
+min_p = 140000000000
+max_p = 1.314e+12
+min_rho = 10288
+max_rho = 17974
+range_type = "calibration/source-data range from the composition-specific Supplementary Table S1 P-rho points"
+notes = "Temperature range not numerically specified because temperature was not directly measured. Extrapolation range not explicitly recommended by the authors."
+
+[parameters]
+V_0 = 7.0206e-06
+K_0 = 136.2e9
+dK_0 = 20e9
+K_0_prime = 5.97
+dK_0_prime = 0.47
+
+[other]
+notes = "When K_0_prime is fixed to 5, the authors report K_0 = 183.4 +/- 7.4 GPa; this constrained alternative is not retained as a separate PEARL EOS."

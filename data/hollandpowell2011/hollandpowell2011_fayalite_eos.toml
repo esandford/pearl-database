@@ -1,11 +1,11 @@
-unique_id = "hollandpowell2011"
+source_id = "hollandpowell2011"
 
 [science]
 material = "iron orthosilicate"
 formula = "Fe2SiO4"
+physical_state = "solid"
 phase = "fayalite"
 crystal = "orthorhombic"
-physical_state = "solid"
 mineral = "olivine"
 
 [description]
@@ -13,13 +13,13 @@ type = "fit"
 cold_type = "modified-tait"
 thermal_exist = true
 thermal_type = "einstein"
-reference_temperature = 298.15
 
 [validity]
 min_p = 0
 max_p = 250
 
 [parameters]
+T_0 = 298.15
 V_0 = 4.631
 K_0 = 125.6
 K_0_prime = 4.68

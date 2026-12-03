@@ -8,11 +8,12 @@ import matplotlib.colors as mcolors
 from tabulate import tabulate
 from copy import deepcopy
 
+from . import eosbuild
 from . import loader
 from . import plotter
 from . import filterer
 
-class EOSDatabase:
+class PEARL:
 
     def __init__(self, dir_data, verbose=0):
 
@@ -25,6 +26,7 @@ class EOSDatabase:
         self.df_source = loader.load_sources(dir_data, self.verbose)
 
         self.df_eos = loader.load_eos(dir_data, self.verbose)
+        eosbuild.build_eos_functions(self.df_eos)
 
         print(f"All data loaded successfully from {dir_data}.")
 
@@ -69,7 +71,7 @@ class EOSDatabase:
         print("Species in thermo database")
         print("--------------------------")
 
-        required = ["science_material", "science_formula", "unique_id"]
+        required = ["science_material", "science_formula", "source_id"]
 
         missing = [
             col for col in required
@@ -83,10 +85,10 @@ class EOSDatabase:
         # Keep only relevant columns
         species = (
             self.df_thermo[
-                ["science_material", "science_formula", "unique_id"]
+                ["science_material", "science_formula", "source_id"]
             ]
             .drop_duplicates()
-            .sort_values(["science_material", "science_formula", "unique_id"])
+            .sort_values(["science_material", "science_formula", "source_id"])
         )
 
         current_material = None
@@ -95,7 +97,7 @@ class EOSDatabase:
 
             material = row["science_material"]
             formula = row["science_formula"]
-            citation = row["unique_id"]
+            citation = row["source_id"]
 
             # print material header only once
             if material != current_material:
@@ -109,17 +111,17 @@ class EOSDatabase:
 
     def summary_thermo(self):
 
-        print("EOSDatabase summary thermo")
+        print("PEARL summary thermo")
         print("--------------------------")
         print(f"Rows   : {len(self.df_thermo)}")
         print(f"Columns: {len(self.df_thermo.columns)}")
         print("--------------------------")
-        if "unique_id" not in self.df_thermo.columns:
+        if "source_id" not in self.df_thermo.columns:
             print("No citation column found")
             return
 
         # avoid duplicates
-        cols = ["unique_id"]
+        cols = ["source_id"]
 
         if "science_formula" in self.df_thermo.columns:
             cols.append("science_formula")
@@ -133,9 +135,9 @@ class EOSDatabase:
         for _, row in citations.iterrows():
 
             if "science_formula" in cols:
-                print(f"{row['unique_id']} ({row['science_formula']})")
+                print(f"{row['source_id']} ({row['science_formula']})")
             else:
-                print(row["unique_id"])
+                print(row["source_id"])
 
     def export_tsv(
         self,
@@ -185,12 +187,16 @@ class EOSDatabase:
         plotter.plot_thermo_rhopt(self.df_thermo,plt_show)
 
  
+    def plot_rhopt(self, plt_show=True):
+        """Plot thermo data and EOS reference curves on shared axes."""
+        return plotter.plot_rhopt(self, plt_show=plt_show)
+
     def print_species_eos(self):
 
         print("Species in eos database")
         print("-----------------------")
 
-        required = ["science_material", "science_formula", "unique_id"]
+        required = ["science_material", "science_formula", "source_id"]
 
         missing = [
             col for col in required
@@ -204,10 +210,10 @@ class EOSDatabase:
         # Keep only relevant columns
         species = (
             self.df_eos[
-                ["science_material", "science_formula", "unique_id"]
+                ["science_material", "science_formula", "source_id"]
             ]
             .drop_duplicates()
-            .sort_values(["science_material", "science_formula", "unique_id"])
+            .sort_values(["science_material", "science_formula", "source_id"])
         )
 
         current_material = None
@@ -216,7 +222,7 @@ class EOSDatabase:
 
             material = row["science_material"]
             formula = row["science_formula"]
-            citation = row["unique_id"]
+            citation = row["source_id"]
 
             # print material header only once
             if material != current_material:
@@ -230,17 +236,17 @@ class EOSDatabase:
 
     def summary_eos(self):
 
-        print("EOSDatabase summary eos")
+        print("PEARL summary eos")
         print("-----------------------")
         print(f"Rows   : {len(self.df_eos)}")
         print(f"Columns: {len(self.df_eos.columns)}")
         print("-----------------------")
-        if "unique_id" not in self.df_eos.columns:
+        if "source_id" not in self.df_eos.columns:
             print("No citation column found")
             return
 
         # avoid duplicates
-        cols = ["unique_id"]
+        cols = ["source_id"]
 
         if "science_formula" in self.df_eos.columns:
             cols.append("science_formula")
@@ -254,9 +260,9 @@ class EOSDatabase:
         for _, row in citations.iterrows():
 
             if "science_formula" in cols:
-                print(f"{row['unique_id']} ({row['science_formula']})")
+                print(f"{row['source_id']} ({row['science_formula']})")
             else:
-                print(row["unique_id"])
+                print(row["source_id"])
 
 
     def get_eos(self, entry):
@@ -277,7 +283,7 @@ class EOSDatabase:
     def filter(
         self,
         field,
-        **kwargs) -> "EOSDatabase":
+        **kwargs) -> "PEARL":
         """
         Return filtered copy.
         Expected kwargs:
@@ -294,6 +300,6 @@ class EOSDatabase:
     def __repr__(self):
 
         return (
-            f"EOSDatabase(rows={len(self.df_thermo)}, "
+            f"PEARL(rows={len(self.df_thermo)}, "
             f"columns={len(self.df_thermo.columns)})"
         )

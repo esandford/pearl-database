@@ -1,16 +1,15 @@
-unique_id = "attia2026"
+source_id = "attia2026"
 
 [science]
 material = "water"
 formula = "H2O"
+physical_state = ["solid", "liquid", "gas", "supercritical"]
 phase = ["ice-Ih", "ice-II", "ice-III", "ice-V", "ice-VI", "ice-VII", "ice-X", "liquid", "gas", "supercritical"]
-crystal = "ice polymorphs Ih-X"
 method = ["tabulated"]
 
 [description]
 type = "tabulated"
 thermal_exist = true
-reference_temperature = 300  # reference used for the Mazevet et al. (2019) entropy correction
 
 [validity]
 # Domain of the released PALEOS water table (150 points per decade),
@@ -23,6 +22,7 @@ min_rho = 1e-4    # kg/m^3 (low-pressure vapor limit)
 max_rho = 48219   # kg/m^3
 
 [parameters]
+T_0 = 300  # reference used for the Mazevet et al. (2019) entropy correction
 # Tabulated EoS; no closed-form parameter set.
 
 [other]

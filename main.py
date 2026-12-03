@@ -1,20 +1,20 @@
-from eosdatabase import EOSDatabase
+from pearl import PEARL
 
 # main program
 def main():
 
-    db = EOSDatabase("./data")
+    db = PEARL("./data")
 
     db.summary()
 
     print()
 
     print("Available formulas:")
-    print(db.unique("formula"))
+    print(db.unique("science_formula"))
 
     print()
 
-    iron_db = db.filter_out(
+    iron_db = db.filter(
         field="formula",
         contains="Fe",
     )

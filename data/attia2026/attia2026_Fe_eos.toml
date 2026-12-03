@@ -1,16 +1,16 @@
-unique_id = "attia2026"
+source_id = "attia2026"
 
 [science]
 material = "iron"
 formula = "Fe"
+physical_state = ["solid", "liquid"]
 phase = ["alpha-bcc", "delta-bcc", "gamma-fcc", "epsilon-hcp", "liquid"]
-crystal = "bcc, fcc, hcp"
+crystal = ["bcc", "fcc", "hcp"]
 method = ["experimental compilation", "DFT", "AIMD", "tabulated"]
 
 [description]
 type = "tabulated"
 thermal_exist = true
-reference_temperature = 300  # nominal; per-phase reference states are set at the triple point (see notes)
 
 [validity]
 # Domain of the released PALEOS iron table (150 points per decade)
@@ -22,6 +22,7 @@ min_rho = 5210    # kg/m^3
 max_rho = 100872  # kg/m^3
 
 [parameters]
+T_0 = 300  # nominal; per-phase reference states are set at the triple point (see notes)
 # Tabulated EoS; no closed-form parameter set. Per-phase parameters are the
 # single-source entries: dorogokupets2017, miozzi2020, hakim2018, luo2024.
 

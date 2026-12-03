@@ -1,11 +1,11 @@
-unique_id = "fischer2011"
+source_id = "fischer2011"
 
 [science]
 material = "iron oxide"
 formula = "FeO"
-phase = "wustite"
-crystal = "B8"
 physical_state = "solid"
+phase = "wustite"
+crystal = "NiAs-type"
 method = "LH-DAC XRD"
 
 [description]
@@ -13,7 +13,6 @@ type = "fit"
 cold_type = "bm3"
 thermal_exist = true
 thermal_type = "debye"
-reference_temperature = 300
 
 [validity]
 min_p = 131.343680431e9

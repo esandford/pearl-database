@@ -1,20 +1,18 @@
-unique_id = "xie2025"
+source_id = "xie2025"
 
 [science]
-material = "Iron-Oxygen alloy" # Combined EOS for Fe and O. Data includes pure Fe end member but only goes up to 27.77% by moles (9.9% by weight) O.
-formula = "FexOy"  # x,y variable, given in raw data tables
-composition_details = "Fe-X wt% O, X = 0, 2.8, 6.1, and 9.9; equivalent to 0, 9.26, 18.52, and 27.78 at% O"
-phase = "liquid"
+material = "iron-oxygen alloy"
+formula = "Fe_{x}O_{y}"
+mixture = true
 physical_state = "liquid"
-crystal = "na"
-method = "AIMD"
+phase = "liquid"
+notes = "Fe-X wt% O, X = 0, 2.8, 6.1, and 9.9; equivalent to 0, 9.26, 18.52, and 27.78 at% O"
 
 [description]
 type = "fit"
 cold_type = "Murnaghan"
 thermal_exist = true
 thermal_type = "debye"
-reference_temperature = 6000
 
 [validity]
 min_p = 138.23e9
@@ -25,6 +23,7 @@ min_rho = 8680.979823
 max_rho = 13073.56005
 
 [parameters]
+T_0 = 6000
 # These parameters are the result of a simultaneous fit to data where Fe and O fractions are varied, with ideal mixing between the two assumed in calculating V_0, K_0, and K_0_prime parameters
 # The thermal parameters are shared, with e_0, g, gamma_0, and q_debye being composition-independent. The dependence of the mean molecular weight means that the thermal pressure does depend on composition.
 # See paper for further details.

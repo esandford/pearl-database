@@ -1,11 +1,11 @@
-unique_id = "cozza2026"
+source_id = "cozza2026"
 citation = "Cozza et al. 2026"
 year = 2026
 title = "Denser hydrogen inferred from first-principles simulations challenges Jupiter’s interior models"
 authors = ["Cesare Cozza", "Kousuke Nakano", "Saburo Howard", "Hao Xie", "Ravit Helled", "Guglielmo Mazzola"]
 journal = "Physical Review Research"
 volume = 8
-number = 1
+article_number = 1
 doi="https://doi.org/10.1103/yrk6-ryps"
 
 

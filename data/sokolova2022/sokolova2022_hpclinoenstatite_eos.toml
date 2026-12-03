@@ -1,20 +1,20 @@
-unique_id = "sokolova2022"
+source_id = "sokolova2022"
 
 [science]
 material = "magnesium metasilicate"
 formula = "MgSiO3"
-phase = "C2/c clinoenstatite"
-crystal = "C2/c"
 physical_state = "solid"
-method = "Experimental Compilation"
+phase = "hp-clinoenstatite"
+crystal = "monoclinic"
+space_group = "C2/c"
 mineral = "clinopyroxene"
+method = "Experimental Compilation"
 
 [description]
 type = "fit"
 cold_type = "Kunc"
 thermal_exist = true
 thermal_type = "dual-einstein + anharmonic"
-reference_temperature = 298.15  # K
 
 [validity]
 min_p = 1e5       # Pa (1 bar reference)
@@ -25,6 +25,7 @@ min_rho = 3120    # kg/m^3  (evaluated over the validity box)
 max_rho = 3575    # kg/m^3
 
 [parameters]
+T_0 = 298.15  # K
 # Sokolova et al. (2022), Table 2 (high-pressure clinoenstatite). Kunc cold
 # EoS (k = 5). Dual-Einstein + anharmonic thermal model (see the
 # LP-clinoenstatite entry for the full functional form). No anharmonic term
